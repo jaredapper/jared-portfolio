@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riffed case study</title>
+<meta name="claude:search" content="A product design case study for an iPhone app that turns stand-up comedy recordings into a searchable joke library. Covers the problem, research, four design decisions with before and after screens, a self-testing design system and results. White page with phone screenshots.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.tok{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin:14px 0 6px}
+.tok i{display:block;width:44px;height:44px;border:2px solid var(--ink)}
+.tok small{display:block;text-align:center;color:var(--mute);font-size:13px;margin-top:4px}
+.types span{display:block;line-height:1.25;border-top:1px solid var(--line);padding:6px 0}
+</style>
+</head>
+<body>
+<div class="w">
+<nav><b><a href="index.html">Jared Apper</a></b><a href="index.html#work">Work</a><a href="index.html#contact">Contact</a></nav>
+
+<header style="padding-block:clamp(32px,6vw,72px) 0">
+  <p class="mute" style="margin:0 0 10px">Case study · Riffed</p>
+  <h1>Riffed: an app that helps comics use their set recordings</h1>
+  <p class="lede">You record your set on your phone. Riffed writes out what you said, marks where people laughed, and splits it into jokes. Then you can pick tonight's set from the jokes that got the biggest laughs.</p>
+  <div class="facts">
+    <div><b>Role</b><span>Solo designer and builder</span></div>
+    <div><b>Platform</b><span>iPhone app and web app</span></div>
+    <div><b>Timeline</b><span>Jan 2025 to now</span></div>
+    <div><b>Tools</b><span>Claude Code, Cursor, Maestro</span></div>
+  </div>
+</header>
+
+<div class="frame" style="margin-top:36px"><div class="ph"><img decoding="async" fetchpriority="high" src="img/riffed-plan.webp" alt="Plan tab: the week's shows on a timeline, each with a prompt to add the recording"></div><div class="ph" style="transform:translateY(6%)"><img decoding="async" src="img/riffed-library.webp" alt="Library menu: Bits, Setlists, Recordings and Written in one list"></div></div>
+<p class="cap">Plan, the week's shows, and Library, everything you've ever said on stage.</p>
+
+<section class="r" style="max-width:none">
+  <div class="two">
+    <div><h2>The problem</h2></div>
+    <div>
+      <p>Comics are told to record every set, and most do. The files end up in Voice Memos with names like "New Recording 214". To find the night a joke went well you have to scrub through hours of audio, so most comics never go back.</p>
+      <p>That means comics often do the version of a joke they remember, not the one that got the biggest laugh.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="two">
+    <div><h2>What I learned</h2><p class="mute">From my own sets, talking to other comics, and trying the other apps for comics.</p></div>
+    <div>
+      <ul class="clean">
+        <li>Comics look for a joke, like "the airport one", not for a date. So the app needed to be organized by joke.</li>
+        <li>Comics trust what they hear. I put each laugh right in the transcript where it happened instead of in a chart.</li>
+        <li>Other apps count laughs and filler words. None of them help you choose what to do at your next show.</li>
+        <li>People use it backstage a few minutes before they go up, so I kept every feature within three taps.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Design decisions</h2>
+
+  <div class="dec">
+    <div><p class="n">Decision 1</p><h3>Three tabs: Plan, Build and Library</h3><p class="mute">Plan has the shows you're booked on. Build is where you put together a setlist from jokes you've starred. Library has every recording, joke and note. I split them by time (upcoming, now and past) because that's how comics already think about their week.</p></div>
+    <div class="frame"><div class="ph" style="width:min(240px,62%)"><img decoding="async" loading="lazy" src="img/riffed-plan.webp" alt="Plan tab with week strip, shows on a timeline and Plan, Build, Library tab bar"></div></div>
+  </div>
+
+  <div class="dec">
+    <div><p class="n">Decision 2</p><h3>The same action should look the same</h3><p class="mute">An early Plan screen had an "Add show" button at the top and "Add show" links under each day, in two different styles. They looked like different actions. I fixed it and wrote the rule down so I'd check every screen against it.</p></div>
+    <div class="two" style="gap:12px">
+      <div><span class="tag no">Before</span><div class="frame" style="padding:16px"><img decoding="async" loading="lazy" src="img/riffed-before.webp" alt="Early Plan screen with a black Add show pill and two blue Add show text links" style="border-radius:16px;max-width:260px;margin:0 auto"></div></div>
+      <div><span class="tag yes">The rule</span><ul class="clean" style="font-size:15px"><li>Same action, same style, every screen</li><li>A pill is always tappable</li><li>Facts you only read are quiet gray text</li><li>No lone floating buttons</li></ul></div>
+    </div>
+  </div>
+
+  <div class="dec">
+    <div><p class="n">Decision 3</p><h3>Combine sections instead of cutting them</h3><p class="mute">Jokes, setlists, recordings and written notes used to be four separate places. I didn't want to take any of them away, so I moved all four into one Library menu.</p></div>
+    <div class="frame"><div class="ph" style="width:min(240px,62%)"><img decoding="async" loading="lazy" src="img/riffed-library.webp" alt="Library menu listing Bits, Setlists, Recordings and Written with one-line descriptions"></div></div>
+  </div>
+
+  <div class="dec">
+    <div><p class="n">Decision 4</p><h3>Tests for the design system</h3><p class="mute">When you build quickly with AI tools, sizes and colors drift from screen to screen. I set the tokens, then wrote tests that fail if a screen uses a font size, corner radius or tap target that isn't on the list.</p></div>
+    <div>
+      <p class="mute" style="font-size:14px;margin:0">Corner radii: only these five</p>
+      <div class="tok" id="radii"></div>
+      <div class="two" style="margin-top:18px">
+        <div class="types"><p class="mute" style="font-size:14px;margin:0 0 6px">Type scale, nothing under 11pt</p><span style="font-size:28px;font-weight:600">Tonight</span><span style="font-size:20px;font-weight:600">Airport bit</span><span style="font-size:16px">I don't care if she looks like my mom.</span><span style="font-size:13px;color:var(--mute)">Oct 23 · 1:44 · 9 laughs</span></div>
+        <ul class="clean" style="font-size:15px"><li>Tap targets are at least 44pt</li><li>Blue marks what's happening now and orange marks your best take. Everything else is gray.</li><li>Rows are split by thin lines instead of boxes</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>How I use AI</h2>
+  <p class="mute" style="max-width:62ch">For a new feature I build two or three versions in the real app, hidden behind a flag. Maestro tests tap through each one and save screenshots, and I compare them against the rules. After I pick one, I compare screenshots of the whole app to make sure nothing else changed.</p>
+</section>
+
+<section>
+  <h2>Results</h2>
+  <div class="big">
+    <div><b>2</b><span>Apps, iPhone and web, that share one library</span></div>
+    <div><b>3 taps</b><span>Most it takes to reach any feature</span></div>
+    <div><b>5</b><span>Corner radii in the whole app, checked by tests</span></div>
+  </div>
+  <h3 style="margin-top:36px">What I'd do next</h3>
+  <p class="mute" style="max-width:62ch">Show how long each joke takes to get its first laugh. I'd also like to watch ten comics who've never seen the app try it for the first time.</p>
+</section>
+
+<div class="next"><a href="index.html"><span>←</span> All work</a><a href="micfinder.html">Next: MicFinder <span>→</span></a></div>
+</div>
+<script>
+{
+  document.getElementById('radii').innerHTML=[8,12,18,24,999].map(r=>`<div><i style="border-radius:${r}px;${r===999?'width:72px':''}"></i><small>${r===999?'pill':r}</small></div>`).join('');
+}
+</script>
+</body>
+</html>

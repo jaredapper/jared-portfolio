@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MicFinder case study</title>
+<meta name="claude:search" content="A product design case study for a map web app that finds New York open mics sorted by live subway commute. Covers the problem, a three-phase user journey, pin design explorations, an interactive zoom demo of the map pins and results. White page with map screenshots.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:24px;border-top:2px solid var(--ink)}
+.phases div{padding:16px 20px 0 0}
+.phases b{display:block;font-size:17px}
+.phases i{font-style:normal;color:var(--mute);font-size:15px;display:block;margin:2px 0 8px}
+.demo{background:light-dark(#ece6da,#22201c);border-radius:18px;padding:clamp(20px,4vw,40px);position:relative;overflow:hidden}
+.demo .map{height:260px;border-radius:12px;position:relative;background:
+ linear-gradient(90deg,transparent 47%,light-dark(#f6e7b8,#4a4330) 47% 53%,transparent 53%),
+ linear-gradient(0deg,transparent 30%,light-dark(#fff,#2d2b27) 30% 33%,transparent 33%,transparent 66%,light-dark(#fff,#2d2b27) 66% 69%,transparent 69%),
+ linear-gradient(90deg,transparent 18%,light-dark(#fff,#2d2b27) 18% 20%,transparent 20%,transparent 78%,light-dark(#fff,#2d2b27) 78% 80%,transparent 80%),
+ light-dark(#e6dfd1,#2a2824)}
+.pin{position:absolute;transform:translate(-50%,-100%);background:#181818;color:#fff;border-radius:10px;font-weight:600;text-align:center;box-shadow:0 6px 14px -6px rgba(0,0,0,.6);transition:all .25s;white-space:nowrap}
+.pin:after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-top-color:#181818;border-bottom:0}
+.pin b{display:block;padding:4px 10px;font-size:14px}
+.pin span{display:block;font-size:0;letter-spacing:.06em;background:#2a2a2a;border-radius:0 0 10px 10px;transition:all .25s}
+.pin.live{box-shadow:0 0 0 3px #1f9d55}
+.pin.soon{box-shadow:0 0 0 3px #d93a2b}
+.demo.zoomed .pin b{font-size:16px;background:#555;border-radius:10px 10px 0 0}
+.demo.zoomed .pin span{font-size:12px;padding:3px 10px}
+.ctl{display:flex;gap:14px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.ctl label{font-size:15px;color:var(--mute)}
+input[type=range]{width:min(320px,100%);height:44px;accent-color:#181818}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:999px;margin-right:6px;vertical-align:middle}
+@media(max-width:760px){.phases{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.pin,.pin span{transition:none}}
+</style>
+</head>
+<body>
+<div class="w">
+<nav><b><a href="index.html">Jared Apper</a></b><a href="index.html#work">Work</a><a href="index.html#contact">Contact</a></nav>
+
+<header style="padding-block:clamp(32px,6vw,72px) 0">
+  <p class="mute" style="margin:0 0 10px">Case study · MicFinder</p>
+  <h1>MicFinder: a map of every open mic in New York</h1>
+  <p class="lede">New York has hundreds of open mics, and the main list is a shared spreadsheet. MicFinder puts them on a map and sorts them by how long it takes you to get there on the subway right now.</p>
+  <div class="facts">
+    <div><b>Role</b><span>Solo designer and builder</span></div>
+    <div><b>Platform</b><span>Mobile-first web app</span></div>
+    <div><b>Users</b><span>300+ NYC comedians</span></div>
+    <div><b>Live at</b><span><a href="https://micfinder.io" style="color:var(--blue)">micfinder.io</a></span></div>
+  </div>
+</header>
+
+<div class="frame flush" style="margin-top:36px"><img decoding="async" fetchpriority="high" src="img/micfinder-map.webp" alt="MicFinder: tonight's mics listed by start time beside a map of lower Manhattan with a pin per mic showing its time and venue"></div>
+<p class="cap">Tonight's mics in a list on the left and on the map on the right.</p>
+
+<section>
+  <div class="two">
+    <div><h2>The problem</h2></div>
+    <div>
+      <p>If you get off work at 6 in Midtown, you want to know which mics you can get to in time to sign up. The spreadsheet lists every mic, but it can't tell you that.</p>
+      <p>If you guess wrong, you can spend 45 minutes on the train and find the sign-up list is already full.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Three steps</h2>
+  <p class="mute" style="max-width:62ch">I split finding a mic into three steps. MicFinder does the first two and sends you to Maps for the third.</p>
+  <div class="phases">
+    <div><b>Discovery</b><i>Where am I, or where will I be?</i><span class="mute" style="font-size:15px">Start from your location, or a future one: "Brooklyn at 7pm".</span></div>
+    <div><b>Decision</b><i>Which mic tonight?</i><span class="mute" style="font-size:15px">Every mic sorted by commute and start time, filtered by price, time and borough.</span></div>
+    <div><b>Commute</b><i>How do I get there?</i><span class="mute" style="font-size:15px">Open the venue in Maps for directions. Maps already does this well.</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Designing the pin</h2>
+  <div class="two" style="align-items:start">
+    <div><p class="mute">Each pin has to show the start time, whether the mic has started, and how many mics are at that spot. I tried dark, white, glass and circle versions.</p><p class="mute">I picked dark pins because they're easy to read on any part of the map. That left color free for status: green means it's on now, red means it starts soon.</p></div>
+    <div class="frame flush"><img decoding="async" loading="lazy" src="img/micfinder-pins.webp" alt="Pin design options: dark pill with blue count badge, white pill with text count, glass pill, each shown as single, cluster, live and soon"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Pins that change with zoom</h2>
+  <p class="mute" style="max-width:62ch">Zoomed out, pins show only the time. When you zoom in there's room for the venue name too. Drag the slider to see it.</p>
+  <div class="demo" id="demo">
+    <div class="map" id="map"></div>
+    <div class="ctl"><label for="zoom">Zoom</label><input type="range" id="zoom" min="12" max="18" value="14"><span id="zv" class="mute" style="font-size:15px">Level 14: time only</span></div>
+    <div class="legend"><span><i style="background:#1f9d55"></i>Live now</span><span><i style="background:#d93a2b"></i>Starts within 2 hours</span><span><i style="background:#181818"></i>Later tonight</span></div>
+  </div>
+  <p class="cap">A simplified version of the real pins. Nearby venues also merge into one pin, so they never overlap.</p>
+</section>
+
+<section>
+  <h2>Other details</h2>
+  <div class="two" style="align-items:start">
+    <ul class="clean">
+      <li class="mute">The list slides up from the bottom like in Google Maps, and the phone gives a small vibration when it snaps open or closed.</li>
+      <li class="mute">Prices are written the way venues say them, like "$5 cash" or "1-item minimum".</li>
+      <li class="mute">You can send a night's plan to friends.</li>
+    </ul>
+    <div><div class="frame flush"><img decoding="async" loading="lazy" src="img/micfinder-cards.webp" alt="Early list card explorations: large time, venue, neighbourhood, slot length and a price tag"></div><p class="cap">An early version of the list cards, with the start time largest.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Results</h2>
+  <div class="big">
+    <div><b>300+</b><span>New York comedians use MicFinder</span></div>
+    <div><b>Live</b><span>Subway times from MTA real-time data, plus walking time</span></div>
+    <div><b>1 tap</b><span>From a pin to the venue's details and sign-up link</span></div>
+  </div>
+  <h3 style="margin-top:36px">What I'd do next</h3>
+  <p class="mute" style="max-width:62ch">Let comics at a mic mark the list as full, so others don't make the trip. I'd also test showing a "leave by" time instead of the trip length.</p>
+</section>
+
+<div class="next"><a href="riffed.html"><span>←</span> Riffed</a><a href="index.html">All work <span>→</span></a></div>
+</div>
+<script>
+{
+  const pins=[['7p','UCB',30,38,'soon'],['8p','St. Marks',52,62,''],['5:30p','East 4th',70,30,'live'],['9p','Fear City',22,80,''],['10p','Phoenix',84,72,'']];
+  const map=document.getElementById('map'),demo=document.getElementById('demo'),z=document.getElementById('zoom'),zv=document.getElementById('zv');
+  map.innerHTML=pins.map(([t,v,x,y,c])=>`<div class="pin ${c}" style="left:${x}%;top:${y}%"><b>${t}</b><span>${v.toUpperCase()}</span></div>`).join('');
+  const set=()=>{const on=+z.value>=16;demo.classList.toggle('zoomed',on);zv.textContent=`Level ${z.value}: ${on?'time and venue':'time only'}`;};
+  z.addEventListener('input',set);set();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jared Apper portfolio</title>
+<meta name="claude:search" content="A product and UI/UX design portfolio: a designer-and-builder intro, four projects with their results (an iPhone app, a map web app and two photographer websites) linking to case studies, an about section and contact links. White page, charcoal type, large screenshots.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.hero{padding-block:clamp(40px,8vw,104px) clamp(32px,5vw,56px)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin-top:36px;border-top:1px solid var(--line)}
+.split div{padding:18px 24px 0 0}
+.split div+div{border-left:1px solid var(--line);padding-left:24px}
+.split b{font-size:15px}
+.split p{color:var(--mute);font-size:15px;margin:4px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,44px) clamp(16px,2.5vw,28px)}
+.card{text-decoration:none;display:block}
+.card .frame{aspect-ratio:4/3;transition:transform .3s}
+.card:hover .frame{transform:scale(.985)}
+.card .frame.flush img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.card .ph{width:34%}
+.card h2{font-size:18px;margin:16px 0 2px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.card .res{color:var(--ink);font-weight:500;margin-top:6px;font-size:15px}
+.card .go{color:var(--blue);font-size:15px;margin-top:6px;display:inline-block}
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px)}
+@media(max-width:760px){.grid,.about,.split{grid-template-columns:minmax(0,1fr)}.split div+div{border-left:0;padding-left:0}}
+@media(prefers-reduced-motion:reduce){.card .frame{transition:none}}
+</style>
+</head>
+<body>
+<div class="w">
+<nav><b>Jared Apper</b><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+
+<header class="hero">
+  <h1>I'm Jared, a product designer in New York who also builds what he designs.</h1>
+  <p class="lede">I made Riffed, an iPhone app that helps stand-up comics use their set recordings. I also made MicFinder, a map of New York open mics that 300+ comics use.</p>
+  <div class="split">
+    <div><b>Design</b><p>I talk to users, sketch flows, design the screens and write the design system rules.</p></div>
+    <div><b>Build</b><p>I code my designs in React Native and JavaScript with Claude Code and Cursor, so I find the awkward states before users do.</p></div>
+  </div>
+</header>
+
+<section id="work" class="grid" style="border-top:0;padding-top:0">
+  <a class="card" href="riffed.html">
+    <div class="frame"><div class="ph"><img decoding="async" fetchpriority="high" src="img/riffed-plan.webp" alt="Riffed Plan tab: a week of booked shows on a timeline"></div><div class="ph" style="transform:translateY(8%)"><img decoding="async" src="img/riffed-library.webp" alt="Riffed Library menu: Bits, Setlists, Recordings and Written"></div></div>
+    <h2>Riffed</h2><p>iPhone app that turns stand-up recordings into a searchable joke library.</p>
+    <p class="res">Marks every laugh and splits each set into jokes</p><span class="go">Read case study →</span>
+  </a>
+  <a class="card" href="micfinder.html">
+    <div class="frame flush"><img decoding="async" src="img/micfinder-map.webp" alt="MicFinder: tonight's mics beside a map of lower Manhattan with a pin per mic showing its time and venue"></div>
+    <h2>MicFinder</h2><p>Map of every NYC open mic, sorted by live subway commute.</p>
+    <p class="res">Used by 300+ New York comedians</p><span class="go">Read case study →</span>
+  </a>
+  <a class="card" href="https://tassofilm.com">
+    <div class="frame flush"><img decoding="async" loading="lazy" src="img/site-tassofilm.webp" alt="Christopher Tasso photography site: a full-bleed grid of portrait and street photos"></div>
+    <h2>Christopher Tasso</h2><p>Portfolio site for a photographer and filmmaker.</p>
+    <span class="go">Visit site ↗</span>
+  </a>
+  <a class="card" href="https://cecilyh.netlify.app">
+    <div class="frame flush"><img decoding="async" loading="lazy" src="img/site-cecily.webp" alt="Cecily Houghton photography site: a large photo of monks crossing a temple courtyard under a centered serif name"></div>
+    <h2>Cecily Houghton</h2><p>Photographer's site. She adds photos in Notion and the site updates.</p>
+    <span class="go">Visit site ↗</span>
+  </a>
+</section>
+
+<section id="about" class="about">
+  <h2>About</h2>
+  <div>
+    <p>I've done stand-up in New York for over five years. Both apps came out of that: one helps comics use their recordings, the other helps them find a mic tonight.</p>
+    <p class="mute">Before this I was a data analyst at Local 802, the musicians' union, where I checked the books for 500+ employers. I also taught computer science at the Browning School. I have a BA in psychology from Stony Brook.</p>
+  </div>
+</section>
+
+<footer id="contact">
+  <p class="mute" style="margin:0;max-width:44ch">I'm looking for a product or UI/UX design job. Email is the best way to reach me.</p>
+  <div class="links">
+    <a href="mailto:apperjared@gmail.com">apperjared@gmail.com</a>
+    <a href="https://www.linkedin.com/in/jaredapper/">LinkedIn</a>
+    <a href="https://github.com/japper2277">GitHub</a>
+  </div>
+</footer>
+</div>
+</body>
+</html>
